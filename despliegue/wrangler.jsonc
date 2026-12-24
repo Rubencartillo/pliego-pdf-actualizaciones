@@ -1,0 +1,10 @@
+// Publicar la aplicación de levantamiento: cd despliegue && npx wrangler deploy
+{
+  "name": "levantamiento",
+  "main": "salida/worker.js",
+  "no_bundle": true,
+  "build": { "command": "node construir.mjs" },
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false
+}
