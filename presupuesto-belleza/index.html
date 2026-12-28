@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presupuesto de belleza</title>
+<meta name="claude:search" content="Calculadora de precios para peinados, uñas, pestañas, cejas y maquillaje. Se escriben los gastos, se elige el porcentaje de ganancia y muestra el precio a cobrar; también arma un presupuesto para copiar y enviar a la clienta. Diseño japonés ilustrado con luna, peonías, faroles y una conejita.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--night:#2b0c24;--plum:#4a1539;--paper:#fff5f3;--ink:#36102b;--soft:#76506a;--line:#e6c3c8;--rose:#c92f58;--blush:#ffd9dc;--jade:#17695d;--title:"Kaisei Decol",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:500 16px/1.5 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip;background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' fill='none' stroke='%23fff' stroke-opacity='.05' stroke-width='2'%3E%3Cg id='a'%3E%3Ccircle cx='40' cy='40' r='38'/%3E%3Ccircle cx='40' cy='40' r='26'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3C/g%3E%3C/svg%3E")}
+h1,h2{font-family:var(--title);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,54px);color:#fff5f3}
+h2{font-size:25px}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:9px 16px;background:var(--blush);cursor:pointer;font-weight:700}
+button:hover{filter:brightness(.96)}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #1b8a7a;outline-offset:2px}
+input,select,textarea{width:100%;min-height:46px;border:1.5px solid #b98a9b;border-radius:10px;background:#fff;padding:8px 12px}
+input[aria-invalid=true]{border-color:#b00020;background:#fff0f0}
+label{display:block;font-size:14px;color:var(--soft)}
+label input,label select{display:block;margin-top:3px;font-size:16px;color:var(--ink)}
+[hidden]{display:none!important}
+
+header{position:relative;height:clamp(270px,38vw,400px);overflow:hidden;background:#7d2350}
+header>svg{position:absolute;inset:0;width:100%;height:100%}
+header div{position:absolute;z-index:1;left:max(16px,calc(50% - 590px));top:clamp(24px,5vw,64px);width:min(56%,480px)}
+header p{color:#ffe6e4;margin-top:12px;font-size:17px;max-width:32ch}
+.fall{animation:fall 13s linear infinite}
+@keyframes fall{from{transform:translate(0,-60px) rotate(0)}to{transform:translate(-170px,470px) rotate(300deg)}}
+@media(prefers-reduced-motion:reduce){.fall{animation:none}}
+
+main{max-width:1212px;margin:-34px auto 0;padding:0 16px 48px;position:relative;display:grid;gap:20px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}
+section{background:var(--paper);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.steps{display:grid;gap:30px}
+.steps h2{margin-bottom:14px}
+.svc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.svc button{border-radius:99px;padding-inline:18px}
+[aria-pressed=true]{background:var(--rose);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+
+.row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr) minmax(72px,auto) 44px;gap:10px;align-items:end;padding:12px 0;border-bottom:1px solid var(--line)}
+.row output{min-height:46px;display:grid;align-content:center;text-align:right;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.row small{font-weight:500;font-size:13px;color:var(--soft)}
+.del{padding:0;background:none;font-size:26px;line-height:1;color:var(--rose)}
+.hint{font-size:14px;color:var(--soft);max-width:65ch}
+.ex{background:var(--blush);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:12px 0 0;font-size:15px}
+.ex button{background:#fff}
+#err{color:#a3001d;font-weight:700;margin-top:10px}
+#add{margin-top:14px}
+.pct{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}
+.pct button{padding:12px 4px;font:700 25px/1.1 var(--title)}
+.pct span{display:block;font:500 14px/1.3 "Zen Maru Gothic",sans-serif;margin-top:4px;overflow-wrap:anywhere}
+
+.side{position:sticky;top:16px;background:var(--rose);color:#fff;text-align:center;overflow:hidden}
+.side label{color:#fff;text-align:left;margin-top:14px}
+#price{display:block;font:700 clamp(42px,5.4vw,64px)/1.1 var(--title);margin:8px 0 16px;overflow-wrap:anywhere}
+#bar{display:flex;height:18px;border-radius:99px;overflow:hidden;background:#8d1c3c}
+#bar i{background:#ffd9dc}#bar b{background:#0f5a4f}
+dl{display:grid;grid-template-columns:1fr 1fr;margin:12px 0;gap:4px}
+dl div:first-child{text-align:left}dl div:last-child{text-align:right}
+dt{font-size:14px}dd{margin:0;font-weight:700;font-size:21px;overflow-wrap:anywhere}
+.side p{font-size:15px}
+.side .go{width:100%;margin-top:18px;background:#fff;color:#8d1c3c;min-height:52px}
+
+.quote{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 36px}
+.quote h2{margin-bottom:14px}
+ul{list-style:none;margin:14px 0 0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0;overflow-wrap:anywhere}
+.total{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:12px;font-size:18px;font-weight:700}
+.total output{font:700 32px/1.1 var(--title);color:var(--rose);overflow-wrap:anywhere;text-align:right}
+.quote small{display:block;color:var(--jade);font-size:14px;margin-top:4px}
+textarea{min-height:190px;resize:vertical;line-height:1.5;margin-top:3px;color:var(--ink);font-size:16px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.acts .main{background:var(--jade);color:#fff}
+#toast{position:fixed;z-index:9;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:#fff;border:2px solid var(--jade);border-radius:14px;padding:8px 10px 8px 18px;display:flex;gap:14px;align-items:center;min-height:56px}
+
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.side{position:static}.side,.quote{grid-column:auto}}
+@media(max-width:640px){
+ .quote{grid-template-columns:minmax(0,1fr)}
+ .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(64px,auto)}
+ .row label:first-child{grid-column:1/3}.row .del{grid-column:3;grid-row:1;justify-self:end;width:44px}
+ .pct{grid-template-columns:repeat(3,minmax(0,1fr))}
+ header{height:auto;display:flex;flex-direction:column-reverse;background:#3d1036;padding:26px 16px 0}
+ header div{position:static;width:auto}header p{font-size:16px;max-width:none}
+ header>svg{position:static;display:block;width:calc(100% + 32px);height:250px;margin:4px -16px 0}
+}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 1200 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#3d1036"/><stop offset="1" stop-color="#d2557a"/></linearGradient>
+  <linearGradient id="lamp" x2="0" y2="1"><stop stop-color="#ffe9b8"/><stop offset="1" stop-color="#f58a6b"/></linearGradient>
+  <g id="peony">
+   <g fill="#d63a66"><circle cx="0" cy="-17" r="16"/><circle cx="16" cy="-5" r="16"/><circle cx="10" cy="14" r="16"/><circle cx="-10" cy="14" r="16"/><circle cx="-16" cy="-5" r="16"/></g>
+   <g fill="#f47d95"><circle cx="0" cy="-9" r="10"/><circle cx="9" cy="-2" r="10"/><circle cx="5" cy="8" r="10"/><circle cx="-6" cy="8" r="10"/><circle cx="-9" cy="-2" r="10"/></g>
+   <circle r="8" fill="#ffc3c8"/><path d="M-4 0a4 4 0 0 1 8 0a6 6 0 0 1-9 5" fill="none" stroke="#d63a66" stroke-width="1.6"/>
+  </g>
+  <path id="leaf" d="M0 0C14-18 38-20 54-6C38 8 16 12 0 0Z"/>
+  <path id="petal" d="M0 0C7-10 19-8 21 2C14 11 4 9 0 0Z" fill="#ffc9cf"/>
+  <g id="lantern"><path d="M0-60V-26" stroke="#2b0c24" stroke-width="2"/><rect x="-11" y="-28" width="22" height="7" rx="2" fill="#2b0c24"/><ellipse rx="25" ry="24" fill="url(#lamp)"/><g fill="none" stroke="#b8433f" stroke-width="1.4"><path d="M-22-11Q0-5 22-11M-25 0Q0 7 25 0M-22 11Q0 18 22 11"/></g><rect x="-11" y="21" width="22" height="7" rx="2" fill="#2b0c24"/><path d="M0 28V48" stroke="#ffc3c8" stroke-width="4"/></g>
+ </defs>
+ <rect width="1200" height="400" fill="url(#sky)"/>
+ <circle cx="915" cy="172" r="138" fill="#ffe8dc"/><g fill="#f8d2c8"><circle cx="865" cy="120" r="24"/><circle cx="985" cy="110" r="14"/><circle cx="830" cy="205" r="13"/><circle cx="1000" cy="215" r="27"/></g>
+ <path d="M0 318Q170 220 340 300T700 280T1200 250V400H0Z" fill="#a83a66"/>
+ <path d="M0 350Q230 280 470 335T900 312T1200 320V400H0Z" fill="#74204f"/>
+ <!-- casa de té -->
+ <g fill="#3d1036"><path d="M548 262Q600 252 640 218Q680 252 732 262L722 272H558Z"/><rect x="574" y="270" width="132" height="66"/><path d="M632 220h16v-14h-16z"/></g>
+ <g fill="#ffcf9a"><rect x="584" y="282" width="32" height="42"/><rect x="624" y="282" width="32" height="42"/><rect x="664" y="282" width="32" height="42"/></g>
+ <path d="M600 282v42M640 282v42M680 282v42M584 302h32M624 302h32M664 302h32" stroke="#3d1036" stroke-width="2"/>
+ <path d="M0 384Q300 318 620 362T1200 342V400H0Z" fill="#2b0c24"/>
+ <!-- conejita de la luna -->
+ <g transform="translate(915 262)">
+  <ellipse cx="4" cy="94" rx="80" ry="10" fill="#1b0617"/>
+  <circle cx="60" cy="66" r="17" fill="#f6dfe2"/>
+  <path d="M-52 92C-62 40-34 10 0 10S62 40 52 92Z" fill="#fff"/>
+  <path d="M10 11C42 22 58 50 52 92H22C36 62 32 34 10 11Z" fill="#f3d8de"/>
+  <path d="M-23-58C-46-108-40-140-26-142C-10-142-6-104-6-62Z" fill="#fff"/><path d="M-20-70C-33-104-31-126-25-128C-17-126-14-100-13-72Z" fill="#f79bad"/>
+  <path d="M8-62C12-104 24-140 38-136C52-130 40-90 26-56Z" fill="#fff"/><path d="M15-68C20-98 29-122 35-121C41-116 32-88 23-65Z" fill="#f79bad"/>
+  <ellipse cy="-28" rx="50" ry="43" fill="#fff"/>
+  <g fill="none" stroke="#36102b" stroke-width="3.4" stroke-linecap="round"><path d="M-29-28q8 8 16 0M13-28q8 8 16 0M-29-28l-5-3M29-28l5-3M-5-11q3 5 5 0q2 5 5 0"/></g>
+  <path d="M-4-17h8l-4 5z" fill="#d63a66"/><g fill="#ffc0c8"><ellipse cx="-31" cy="-14" rx="8" ry="5"/><ellipse cx="31" cy="-14" rx="8" ry="5"/></g>
+  <path d="M-38 14Q0 32 38 14L36 27Q0 44-36 27Z" fill="#17897a"/><circle cy="29" r="8" fill="#ffcf7d"/>
+  <use href="#peony" transform="translate(-37 -62) scale(.62)"/>
+  <!-- peine -->
+  <g transform="translate(-4 62) rotate(-10)"><path d="M-30 0Q0-24 30 0V7H-30Z" fill="#b8433f"/><path d="M-26 7v14M-19 7v14M-12 7v14M-5 7v14M2 7v14M9 7v14M16 7v14M23 7v14" stroke="#b8433f" stroke-width="3.4"/></g>
+  <ellipse cx="-31" cy="64" rx="13" ry="10" fill="#fff"/><ellipse cx="25" cy="58" rx="13" ry="10" fill="#fff"/>
+ </g>
+ <path d="M1200 34C1130 60 1110 30 1040 46S960 30 925 40" fill="none" stroke="#2b0c24" stroke-width="9" stroke-linecap="round"/>
+ <use href="#lantern" x="1082" y="106"/><use href="#lantern" x="1150" y="142"/>
+ <g fill="#17695d"><use href="#leaf" x="1120" y="54"/><use href="#leaf" transform="translate(1040 44) rotate(150)"/><use href="#leaf" transform="translate(1100 372) rotate(-150)"/><use href="#leaf" x="1130" y="374"/><use href="#leaf" transform="translate(770 380) rotate(-160)"/></g>
+ <use href="#peony" x="1160" y="38"/><use href="#peony" transform="translate(1030 42) scale(.7)"/><use href="#peony" transform="translate(940 38) scale(.5)"/>
+ <use href="#peony" transform="translate(1112 362) scale(1.25)"/><use href="#peony" transform="translate(1168 374) scale(.95)"/><use href="#peony" transform="translate(782 376) scale(.9)"/>
+ <g id="petals"></g>
+</svg>
+<div><h1>Tu trabajo tiene su precio</h1><p>Pon tus gastos, elige cuánto quieres ganar y mira cuánto cobrar.</p></div>
+</header>
+
+<main>
+<section class="steps">
+ <div>
+  <h2>¿Qué vas a hacer?</h2>
+  <div class="svc" id="svc" role="group" aria-label="Servicio"></div>
+  <div class="two">
+   <label>Nombre del servicio<input id="name" maxlength="60" autocomplete="off"></label>
+   <label>Moneda<select id="cur"></select></label>
+  </div>
+ </div>
+ <div>
+  <h2>Tus gastos</h2>
+  <p class="hint">Si un producto rinde para varias clientas, pon para cuántas alcanza y solo se cuenta la parte que gastas en cada una.</p>
+  <div class="ex" id="ex"><span>Estos precios son de ejemplo. Cámbialos por los tuyos.</span><button id="clear">Borrar los de ejemplo</button></div>
+  <div id="rows"></div>
+  <p id="err" role="alert" hidden>Revisa las casillas en rojo: ese gasto no se está sumando bien.</p>
+  <button id="add">Agregar otro gasto</button>
+ </div>
+ <div>
+  <h2>¿Cuánto quieres ganar?</h2>
+  <p class="hint">El porcentaje se suma a tus gastos. Si gastas 100 y eliges 75%, cobras 175.</p>
+  <div class="pct" id="pct" role="group" aria-label="Porcentaje de ganancia"></div>
+  <div class="two" style="grid-template-columns:1fr 1fr">
+   <label>Otro porcentaje<input id="other" inputmode="decimal" autocomplete="off" placeholder="Ej. 65"></label>
+   <label>Horas que te toma (opcional)<input id="hours" inputmode="decimal" autocomplete="off" placeholder="Ej. 1.5"></label>
+  </div>
+ </div>
+</section>
+
+<section class="side">
+ <h2>Cobra</h2>
+ <output id="price" aria-live="polite"></output>
+ <div id="bar" aria-hidden="true"><i></i><b></b></div>
+ <dl><div><dt>Tus gastos</dt><dd id="cost"></dd></div><div><dt>Tu ganancia</dt><dd id="gain"></dd></div></dl>
+ <p id="note"></p>
+ <label>Redondear el precio hacia arriba<select id="round"></select></label>
+ <button class="go" id="put">Agregar al presupuesto</button>
+</section>
+
+<section class="quote">
+ <div>
+  <h2>Presupuesto para la clienta</h2>
+  <label>Nombre de la clienta (opcional)<input id="client" maxlength="60" autocomplete="off"></label>
+  <ul id="items"></ul>
+  <p class="hint" id="empty" style="margin-top:14px">Todavía no hay servicios. Calcula uno arriba y toca «Agregar al presupuesto».</p>
+  <div id="sum" hidden><div class="total"><span>Total</span><output id="total"></output></div><small id="won"></small></div>
+ </div>
+ <div>
+  <label>Mensaje para enviar (no muestra tus gastos ni tu ganancia)<textarea id="msg" readonly></textarea></label>
+  <div class="acts"><button class="main" id="copy">Copiar mensaje</button><button id="empty-all">Vaciar presupuesto</button></div>
+ </div>
+</section>
+</main>
+<div id="toast" role="status" hidden><span></span><button id="undo">Deshacer</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id), KEY='presupuesto-belleza-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+// [nombre, precio pagado, para cuántas clientas alcanza]
+const SVC={
+ unas:['Uñas',[['Acrílico o gel',20,10],['Esmaltes',12,15],['Limas y puntas',5,5],['Luz y local',2,1]]],
+ peinado:['Peinado',[['Laca y fijador',9,12],['Ganchos y ligas',3,4],['Protector térmico',12,20],['Luz y local',2,1]]],
+ pestanas:['Pestañas',[['Pestañas',10,5],['Pegamento',18,20],['Parches y cepillos',6,6],['Luz y local',2,1]]],
+ cejas:['Cejas',[['Henna o tinte',12,15],['Cera o hilo',6,12],['Luz y local',1,1]]],
+ maquillaje:['Maquillaje',[['Base y polvos',30,25],['Sombras y labiales',25,25],['Esponjas y brochas',6,6],['Luz y local',2,1]]],
+ otro:['Otro servicio',[['Materiales',10,1]]]
+};
+// símbolo, configuración regional para los números
+const CUR=[['$','en-US'],['RD$','en-US'],['MX$','en-US'],['COP$','es-CO'],['€','de-DE'],['Bs','de-DE'],['S/','en-US'],['Q','en-US'],['L','en-US'],['C$','en-US'],['₡','de-DE'],['₲','de-DE'],['CLP$','de-DE'],['AR$','de-DE'],['UYU$','de-DE']];
+const PCT=[50,60,75,80,100], ROUND=[0,1,5,10,50,100,500,1000];
+
+// Entiende 1500 / 1,500.50 / 1.500,50 / 1.500. Vacío = 0; inválido = NaN.
+const num=v=>{
+ let s=String(v??'').replace(/\s/g,'');
+ if(!s)return 0;
+ if(!/^\d*([.,]\d+)*[.,]?$/.test(s)||!/\d/.test(s))return NaN;
+ const seps=s.match(/[.,]/g)||[], last=seps[seps.length-1];
+ if(!last)return +s;
+ const at=s.lastIndexOf(last), tail=s.length-at-1, same=seps.every(c=>c===last);
+ const groups=c=>/^[1-9]\d{0,2}$/.test(s.split(c)[0])&&s.split(c).slice(1).every(g=>g.length===3);
+ if(same&&groups(last))return +s.split(last).join('');
+ if(same&&seps.length>1)return NaN;
+ const head=s.slice(0,at);
+ if(!same){const c=last===','?'.':',';if(head.includes(last)||!/^[1-9]\d{0,2}$/.test(head.split(c)[0])||!head.split(c).slice(1).every(g=>g.length===3))return NaN}
+ return +(head.replace(/[.,]/g,'')+'.'+(tail?s.slice(at+1):'0'));
+};
+const fresh=k=>({name:SVC[k][0],ex:true,pct:'75',hours:'',rows:SVC[k][1].map(r=>({n:r[0],p:String(r[1]),u:String(r[2])}))});
+// Repara lo guardado para que un dato dañado nunca rompa la página.
+const load=raw=>{
+ const o=raw&&typeof raw==='object'?raw:{}, str=(v,d='')=>typeof v==='string'||typeof v==='number'?String(v).slice(0,60):d;
+ const s={k:Object.hasOwn(SVC,o.k)?o.k:'unas',cur:CUR.some(c=>c[0]===o.cur)?o.cur:'$',round:ROUND.includes(o.round)?o.round:0,client:str(o.client),items:[],d:{}};
+ if(Array.isArray(o.items))for(const i of o.items)if(i&&Number.isFinite(i.price)&&Number.isFinite(i.cost))s.items.push({name:str(i.name,'Servicio'),price:i.price,cost:i.cost});
+ for(const k in SVC){const d=o.d?.[k];s.d[k]=d&&Array.isArray(d.rows)?{name:str(d.name),ex:!!d.ex,pct:str(d.pct,'75'),hours:str(d.hours),rows:d.rows.filter(r=>r&&typeof r==='object').map(r=>({n:str(r.n),p:str(r.p),u:str(r.u,'1')}))}:fresh(k)}
+ return s;
+};
+let S, before=null, timer;
+const D=()=>S.d[S.k];
+const fmt=n=>{const c=CUR.find(c=>c[0]===S.cur);return c[0]+(/[a-z]$/i.test(c[0])?' ':'')+n.toLocaleString(c[1],{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2,useGrouping:'always'})};
+const cents=n=>Math.round((n+Number.EPSILON)*100)/100;
+const priceFor=(cost,p)=>{const x=cents(cost*(1+p/100));return S.round?cents(Math.ceil((x-1e-6)/S.round)*S.round):x};
+const part=r=>{const p=num(r.p),u=r.u.trim()?num(r.u):1;return{p,u,ok:p>=0&&u>0,each:p>=0&&u>0?p/u:0}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}window.claude?.hot?.snapshot?.(()=>S)};
+const bad=(e,b)=>b?e.setAttribute('aria-invalid','true'):e.removeAttribute('aria-invalid');
+
+const calc=()=>{
+ const d=D(), parts=d.rows.map(part), cost=cents(parts.reduce((a,x)=>a+x.each,0));
+ const p=num(d.pct), okP=p>=0&&p<=1000, price=okP?priceFor(cost,p):0;
+ return{parts,cost,p,okP,price,gain:cents(price-cost),ok:okP&&cost>0&&parts.every(x=>x.ok)};
+};
+const message=()=>{
+ if(!S.items.length)return'Aquí aparecerá el mensaje cuando agregues un servicio.';
+ const c=S.client.trim(), t=S.items.reduce((a,i)=>a+i.price,0);
+ return`Hola${c?' '+c:''}, este es tu presupuesto:\n\n${S.items.map(i=>`• ${i.name}: ${fmt(i.price)}`).join('\n')}\n\nTotal: ${fmt(cents(t))}\n\n¡Gracias por tu confianza!`;
+};
+// Actualiza solo los resultados, sin tocar la casilla donde se está escribiendo.
+const update=()=>{
+ const d=D(), c=calc(), h=num(d.hours);
+ [...$('rows').children].forEach((el,i)=>{
+  const x=c.parts[i], [,p,u]=el.querySelectorAll('input');
+  bad(p,!(x.p>=0));bad(u,!(x.u>0));
+  el.querySelector('output').innerHTML=x.ok?`${esc(fmt(cents(x.each)))}<small>por clienta</small>`:'—';
+ });
+ $('err').hidden=c.parts.every(x=>x.ok);
+ $('ex').hidden=!d.ex;
+ $('pct').innerHTML=PCT.map(p=>`<button data-p="${p}" aria-pressed="${c.okP&&c.p===p}">${p}%<span>${esc(fmt(priceFor(c.cost,p)))}</span></button>`).join('');
+ bad($('other'),!c.okP);bad($('hours'),!(h>=0));
+ $('price').textContent=fmt(c.price);
+ $('cost').textContent=fmt(c.cost);
+ $('gain').textContent=c.okP?fmt(c.gain):'—';
+ const w=c.price?c.cost/c.price*100:0;
+ $('bar').children[0].style.width=w+'%';$('bar').children[1].style.width=(c.price?100-w:0)+'%';
+ const real=c.cost?Math.round(c.gain/c.cost*1000)/10:0;
+ $('note').textContent=!c.okP?'Escribe un porcentaje entre 0 y 1000.':!c.parts.every(x=>x.ok)?'Corrige los gastos en rojo para ver el precio correcto.':!c.cost?'Escribe al menos un gasto para calcular.':
+  `Ganas el ${real.toLocaleString(CUR.find(x=>x[0]===S.cur)[1])}% de lo que gastas${S.round&&Math.abs(real-c.p)>=.1?' (con el redondeo)':''}${h>0?`, unos ${fmt(cents(c.gain/h))} por hora`:''}.`;
+ $('put').disabled=!c.ok;
+ $('msg').value=message();
+ save();
+};
+const drawItems=()=>{
+ const n=S.items.length, t=cents(S.items.reduce((a,i)=>a+i.price,0)), g=cents(S.items.reduce((a,i)=>a+i.price-i.cost,0));
+ $('items').innerHTML=S.items.map((i,x)=>`<li><span>${esc(i.name)}</span><b>${esc(fmt(i.price))}</b><button class="del" data-i="${x}" aria-label="Quitar ${esc(i.name)}">×</button></li>`).join('');
+ $('empty').hidden=!!n;$('sum').hidden=!n;$('copy').disabled=$('empty-all').disabled=!n;
+ $('total').textContent=fmt(t);$('won').textContent=`De ese total, ${fmt(g)} es tu ganancia. Esto solo lo ves tú.`;
+};
+const draw=()=>{
+ const d=D();
+ $('svc').innerHTML=Object.entries(SVC).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===S.k}">${k==='otro'?'Otro':v[0]}</button>`).join('');
+ $('name').value=d.name;$('hours').value=d.hours;$('client').value=S.client;$('cur').value=S.cur;$('round').value=S.round;
+ $('other').value=PCT.includes(num(d.pct))?'':d.pct;
+ $('rows').innerHTML=d.rows.map((r,i)=>`<div class="row" data-i="${i}"><label>Gasto<input id="n${i}" data-f="n" maxlength="60" autocomplete="off" value="${esc(r.n)}"></label><label>Precio pagado<input id="p${i}" data-f="p" maxlength="20" inputmode="decimal" autocomplete="off" placeholder="0" value="${esc(r.p)}"></label><label>Alcanza para<input id="u${i}" data-f="u" maxlength="10" inputmode="decimal" autocomplete="off" placeholder="1" value="${esc(r.u)}"></label><output></output><button class="del" aria-label="Quitar ${esc(r.n||'gasto')}">×</button></div>`).join('');
+ drawItems();update();
+};
+const toast=(t,undo)=>{
+ before=undo||null;$('toast').firstElementChild.textContent=t;$('undo').hidden=!undo;$('toast').hidden=false;
+ clearTimeout(timer);timer=setTimeout(()=>{$('toast').hidden=true;before=null},undo?8000:3500);
+};
+const change=(t,f)=>{const old=JSON.stringify(S);f();draw();toast(t,old)};
+
+$('svc').onclick=e=>{const b=e.target.closest('button');if(b){S.k=b.dataset.k;draw();$('svc').querySelector('[aria-pressed=true]').focus()}};
+$('name').oninput=e=>{D().name=e.target.value;save()};
+$('client').oninput=e=>{S.client=e.target.value;update()};
+$('hours').oninput=e=>{D().hours=e.target.value;update()};
+$('cur').onchange=e=>{S.cur=e.target.value;drawItems();update()};
+$('round').onchange=e=>{S.round=+e.target.value;update()};
+$('other').oninput=e=>{D().pct=e.target.value.trim()||'75';update()};
+$('pct').onclick=e=>{const b=e.target.closest('button');if(b){D().pct=b.dataset.p;$('other').value='';update();$('pct').querySelector('[aria-pressed=true]').focus()}};
+$('rows').oninput=e=>{const f=e.target.dataset.f;if(!f)return;const d=D();d.rows[e.target.closest('.row').dataset.i][f]=e.target.value;if(f!=='n')d.ex=false;update()};
+$('rows').onclick=e=>{const b=e.target.closest('.del');if(b){const i=+b.closest('.row').dataset.i;change('Gasto quitado',()=>D().rows.splice(i,1));$('add').focus()}};
+$('add').onclick=()=>{D().rows.push({n:'',p:'',u:'1'});draw();$('n'+(D().rows.length-1)).focus()};
+$('clear').onclick=()=>{change('Precios de ejemplo borrados',()=>{const d=D();d.ex=false;d.rows.forEach(r=>{r.p='';r.u='1'})});($('p0')||$('add')).focus()};
+$('put').onclick=()=>{const c=calc();if(!c.ok)return;const n=D().name.trim()||SVC[S.k][0];change(`${n} agregado al presupuesto`,()=>S.items.push({name:n,price:c.price,cost:c.cost}))};
+$('items').onclick=e=>{const b=e.target.closest('.del');if(b){change('Servicio quitado',()=>S.items.splice(+b.dataset.i,1));$('client').focus()}};
+$('empty-all').onclick=()=>change('Presupuesto vacío',()=>{S.items=[];S.client=''});
+$('undo').onclick=()=>{if(before){S=load(JSON.parse(before));before=null;$('toast').hidden=true;draw()}};
+$('copy').onclick=async()=>{
+ const m=$('msg');let ok=false;
+ try{await navigator.clipboard.writeText(m.value);ok=true}catch{m.focus();m.select();try{ok=document.execCommand('copy')}catch{}}
+ toast(ok?'Mensaje copiado. Ya puedes pegarlo en el chat.':'El mensaje quedó seleccionado: mantenlo pulsado y toca Copiar.');
+};
+$('cur').innerHTML=CUR.map(c=>`<option>${c[0]}</option>`).join('');
+$('round').innerHTML=ROUND.map(r=>`<option value="${r}">${r?'De '+r+' en '+r:'Sin redondear'}</option>`).join('');
+$('petals').innerHTML=[[650,-2],[760,-7],[860,-11],[1010,-4.5],[1120,-9],[1190,-1]].map(([x,t])=>`<g transform="translate(${x} 0)"><use href="#petal" class="fall" style="animation-delay:${t}s"/></g>`).join('');
+
+const start=data=>{let o=data;if(!o?.d){try{o=JSON.parse(localStorage.getItem(KEY))}catch{o=null}}S=load(o);draw()};
+start();
+window.claude?.hot?.ready?.(d=>{if(d?.d)start(d)});
+}
+</script>
+</body>
+</html>
