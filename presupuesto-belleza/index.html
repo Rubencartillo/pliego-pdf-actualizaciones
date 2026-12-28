@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Presupuesto de belleza</title>
-<meta name="claude:search" content="Calculadora de precios para peinados, uñas, pestañas, cejas y maquillaje. Se escriben los gastos, se elige el porcentaje de ganancia y muestra el precio a cobrar; también arma un presupuesto para copiar y enviar a la clienta. Diseño japonés ilustrado con luna, peonías, faroles y una conejita.">
+<meta name="claude:search" content="Calculadora de precios para peinados, uñas, pestañas, cejas y maquillaje. Se escriben los gastos, se elige el porcentaje de ganancia y muestra el precio a cobrar; también arma un presupuesto para copiar y enviar a la clienta. Diseño japonés ilustrado con luna, peonías, faroles y una conejita, con hojas de arce y pétalos que caen.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--night:#2b0c24;--plum:#4a1539;--paper:#fff5f3;--ink:#36102b;--soft:#76506a;--line:#e6c3c8;--rose:#c92f58;--blush:#ffd9dc;--jade:#17695d;--title:"Kaisei Decol",Georgia,serif}
@@ -29,11 +29,26 @@ header{position:relative;height:clamp(270px,38vw,400px);overflow:hidden;backgrou
 header>svg{position:absolute;inset:0;width:100%;height:100%}
 header div{position:absolute;z-index:1;left:max(16px,calc(50% - 590px));top:clamp(24px,5vw,64px);width:min(56%,480px)}
 header p{color:#ffe6e4;margin-top:12px;font-size:17px;max-width:32ch}
-.fall{animation:fall 13s linear infinite}
-@keyframes fall{from{transform:translate(0,-60px) rotate(0)}to{transform:translate(-170px,470px) rotate(300deg)}}
-@media(prefers-reduced-motion:reduce){.fall{animation:none}}
+.wind{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.wind.front{z-index:5}
+.wind i,.wind svg{position:absolute;display:block;will-change:transform}
+.wind i{top:-50px;animation:drop linear infinite}
+.wind svg{animation:sway ease-in-out infinite alternate;overflow:visible}
+.wind.front i{opacity:.6}
+@keyframes drop{to{transform:translate3d(-14vw,calc(100vh + 110px),0)}}
+@keyframes sway{from{transform:translateX(-26px) rotate(-50deg)}to{transform:translateX(26px) rotate(130deg)}}
+.swing{animation:swing 3.6s ease-in-out infinite alternate}
+.swing.b{animation-duration:4.4s;animation-delay:-2s}
+@keyframes swing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.nod{animation:nod 3.2s ease-in-out infinite alternate}
+@keyframes nod{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.glow{animation:glow 2.8s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.72}to{opacity:1}}
+.still .wind{display:none}.still :is(.swing,.nod,.glow){animation:none}
+@media(prefers-reduced-motion:reduce){.wind{display:none}.swing,.nod,.glow{animation:none}#calm{display:none}}
+#calm{grid-column:1/-1;justify-self:center;background:none;color:#ffd9dc;border:1.5px solid #a8708c}
 
-main{max-width:1212px;margin:-34px auto 0;padding:0 16px 48px;position:relative;display:grid;gap:20px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}
+main{max-width:1212px;margin:-34px auto 0;padding:0 16px 48px;position:relative;z-index:1;display:grid;gap:20px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}
 section{background:var(--paper);border-radius:22px;padding:clamp(18px,3vw,30px)}
 .steps{display:grid;gap:30px}
 .steps h2{margin-bottom:14px}
@@ -102,7 +117,8 @@ textarea{min-height:190px;resize:vertical;line-height:1.5;margin-top:3px;color:v
    <circle r="8" fill="#ffc3c8"/><path d="M-4 0a4 4 0 0 1 8 0a6 6 0 0 1-9 5" fill="none" stroke="#d63a66" stroke-width="1.6"/>
   </g>
   <path id="leaf" d="M0 0C14-18 38-20 54-6C38 8 16 12 0 0Z"/>
-  <path id="petal" d="M0 0C7-10 19-8 21 2C14 11 4 9 0 0Z" fill="#ffc9cf"/>
+  <g id="maple"><path d="M0.0 -20.0Q3.1 -13.3 3.3 -7.3Q7.0 -10.0 13.4 -12.0Q10.7 -5.9 7.1 -2.3Q10.8 -1.5 15.9 1.4Q10.3 3.4 5.7 3.1Q5.6 3.9 6.7 7.4Q3.3 5.9 0.0 5.0Q-3.3 5.9 -6.7 7.4Q-5.6 3.9 -5.7 3.1Q-10.3 3.4 -15.9 1.4Q-10.8 -1.5 -7.1 -2.3Q-10.7 -5.9 -13.4 -12.0Q-7.0 -10.0 -3.3 -7.3Q-3.1 -13.3 0.0 -20.0Z"/><path d="M0 0V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+  <path id="petal" d="M0 0C7-10 19-8 21 2C14 11 4 9 0 0Z"/>
   <g id="lantern"><path d="M0-60V-26" stroke="#2b0c24" stroke-width="2"/><rect x="-11" y="-28" width="22" height="7" rx="2" fill="#2b0c24"/><ellipse rx="25" ry="24" fill="url(#lamp)"/><g fill="none" stroke="#b8433f" stroke-width="1.4"><path d="M-22-11Q0-5 22-11M-25 0Q0 7 25 0M-22 11Q0 18 22 11"/></g><rect x="-11" y="21" width="22" height="7" rx="2" fill="#2b0c24"/><path d="M0 28V48" stroke="#ffc3c8" stroke-width="4"/></g>
  </defs>
  <rect width="1200" height="400" fill="url(#sky)"/>
@@ -111,7 +127,7 @@ textarea{min-height:190px;resize:vertical;line-height:1.5;margin-top:3px;color:v
  <path d="M0 350Q230 280 470 335T900 312T1200 320V400H0Z" fill="#74204f"/>
  <!-- casa de té -->
  <g fill="#3d1036"><path d="M548 262Q600 252 640 218Q680 252 732 262L722 272H558Z"/><rect x="574" y="270" width="132" height="66"/><path d="M632 220h16v-14h-16z"/></g>
- <g fill="#ffcf9a"><rect x="584" y="282" width="32" height="42"/><rect x="624" y="282" width="32" height="42"/><rect x="664" y="282" width="32" height="42"/></g>
+ <g class="glow" fill="#ffcf9a"><rect x="584" y="282" width="32" height="42"/><rect x="624" y="282" width="32" height="42"/><rect x="664" y="282" width="32" height="42"/></g>
  <path d="M600 282v42M640 282v42M680 282v42M584 302h32M624 302h32M664 302h32" stroke="#3d1036" stroke-width="2"/>
  <path d="M0 384Q300 318 620 362T1200 342V400H0Z" fill="#2b0c24"/>
  <!-- conejita de la luna -->
@@ -120,26 +136,28 @@ textarea{min-height:190px;resize:vertical;line-height:1.5;margin-top:3px;color:v
   <circle cx="60" cy="66" r="17" fill="#f6dfe2"/>
   <path d="M-52 92C-62 40-34 10 0 10S62 40 52 92Z" fill="#fff"/>
   <path d="M10 11C42 22 58 50 52 92H22C36 62 32 34 10 11Z" fill="#f3d8de"/>
+  <g class="nod">
   <path d="M-23-58C-46-108-40-140-26-142C-10-142-6-104-6-62Z" fill="#fff"/><path d="M-20-70C-33-104-31-126-25-128C-17-126-14-100-13-72Z" fill="#f79bad"/>
   <path d="M8-62C12-104 24-140 38-136C52-130 40-90 26-56Z" fill="#fff"/><path d="M15-68C20-98 29-122 35-121C41-116 32-88 23-65Z" fill="#f79bad"/>
   <ellipse cy="-28" rx="50" ry="43" fill="#fff"/>
   <g fill="none" stroke="#36102b" stroke-width="3.4" stroke-linecap="round"><path d="M-29-28q8 8 16 0M13-28q8 8 16 0M-29-28l-5-3M29-28l5-3M-5-11q3 5 5 0q2 5 5 0"/></g>
   <path d="M-4-17h8l-4 5z" fill="#d63a66"/><g fill="#ffc0c8"><ellipse cx="-31" cy="-14" rx="8" ry="5"/><ellipse cx="31" cy="-14" rx="8" ry="5"/></g>
-  <path d="M-38 14Q0 32 38 14L36 27Q0 44-36 27Z" fill="#17897a"/><circle cy="29" r="8" fill="#ffcf7d"/>
   <use href="#peony" transform="translate(-37 -62) scale(.62)"/>
+  </g>
+  <path d="M-38 14Q0 32 38 14L36 27Q0 44-36 27Z" fill="#17897a"/><circle cy="29" r="8" fill="#ffcf7d"/>
   <!-- peine -->
   <g transform="translate(-4 62) rotate(-10)"><path d="M-30 0Q0-24 30 0V7H-30Z" fill="#b8433f"/><path d="M-26 7v14M-19 7v14M-12 7v14M-5 7v14M2 7v14M9 7v14M16 7v14M23 7v14" stroke="#b8433f" stroke-width="3.4"/></g>
   <ellipse cx="-31" cy="64" rx="13" ry="10" fill="#fff"/><ellipse cx="25" cy="58" rx="13" ry="10" fill="#fff"/>
  </g>
  <path d="M1200 34C1130 60 1110 30 1040 46S960 30 925 40" fill="none" stroke="#2b0c24" stroke-width="9" stroke-linecap="round"/>
- <use href="#lantern" x="1082" y="106"/><use href="#lantern" x="1150" y="142"/>
+ <g transform="translate(1082 46)"><g class="swing"><use href="#lantern" y="60"/></g></g><g transform="translate(1150 46)"><g class="swing b"><path d="M0 0V40" stroke="#2b0c24" stroke-width="2"/><use href="#lantern" y="96"/></g></g>
  <g fill="#17695d"><use href="#leaf" x="1120" y="54"/><use href="#leaf" transform="translate(1040 44) rotate(150)"/><use href="#leaf" transform="translate(1100 372) rotate(-150)"/><use href="#leaf" x="1130" y="374"/><use href="#leaf" transform="translate(770 380) rotate(-160)"/></g>
  <use href="#peony" x="1160" y="38"/><use href="#peony" transform="translate(1030 42) scale(.7)"/><use href="#peony" transform="translate(940 38) scale(.5)"/>
  <use href="#peony" transform="translate(1112 362) scale(1.25)"/><use href="#peony" transform="translate(1168 374) scale(.95)"/><use href="#peony" transform="translate(782 376) scale(.9)"/>
- <g id="petals"></g>
 </svg>
 <div><h1>Tu trabajo tiene su precio</h1><p>Pon tus gastos, elige cuánto quieres ganar y mira cuánto cobrar.</p></div>
 </header>
+<div class="wind" id="back" aria-hidden="true"></div>
 
 <main>
 <section class="steps">
@@ -193,7 +211,9 @@ textarea{min-height:190px;resize:vertical;line-height:1.5;margin-top:3px;color:v
   <div class="acts"><button class="main" id="copy">Copiar mensaje</button><button id="empty-all">Vaciar presupuesto</button></div>
  </div>
 </section>
+<button id="calm">Detener animación</button>
 </main>
+<div class="wind front" id="front" aria-hidden="true"></div>
 <div id="toast" role="status" hidden><span></span><button id="undo">Deshacer</button></div>
 
 <script>
@@ -232,7 +252,7 @@ const fresh=k=>({name:SVC[k][0],ex:true,pct:'75',hours:'',rows:SVC[k][1].map(r=>
 // Repara lo guardado para que un dato dañado nunca rompa la página.
 const load=raw=>{
  const o=raw&&typeof raw==='object'?raw:{}, str=(v,d='')=>typeof v==='string'||typeof v==='number'?String(v).slice(0,60):d;
- const s={k:Object.hasOwn(SVC,o.k)?o.k:'unas',cur:CUR.some(c=>c[0]===o.cur)?o.cur:'$',round:ROUND.includes(o.round)?o.round:0,client:str(o.client),items:[],d:{}};
+ const s={k:Object.hasOwn(SVC,o.k)?o.k:'unas',cur:CUR.some(c=>c[0]===o.cur)?o.cur:'$',round:ROUND.includes(o.round)?o.round:0,client:str(o.client),still:o.still===true,items:[],d:{}};
  if(Array.isArray(o.items))for(const i of o.items)if(i&&Number.isFinite(i.price)&&Number.isFinite(i.cost))s.items.push({name:str(i.name,'Servicio'),price:i.price,cost:i.cost});
  for(const k in SVC){const d=o.d?.[k];s.d[k]=d&&Array.isArray(d.rows)?{name:str(d.name),ex:!!d.ex,pct:str(d.pct,'75'),hours:str(d.hours),rows:d.rows.filter(r=>r&&typeof r==='object').map(r=>({n:str(r.n),p:str(r.p),u:str(r.u,'1')}))}:fresh(k)}
  return s;
@@ -323,9 +343,16 @@ $('copy').onclick=async()=>{
 };
 $('cur').innerHTML=CUR.map(c=>`<option>${c[0]}</option>`).join('');
 $('round').innerHTML=ROUND.map(r=>`<option value="${r}">${r?'De '+r+' en '+r:'Sin redondear'}</option>`).join('');
-$('petals').innerHTML=[[650,-2],[760,-7],[860,-11],[1010,-4.5],[1120,-9],[1190,-1]].map(([x,t])=>`<g transform="translate(${x} 0)"><use href="#petal" class="fall" style="animation-delay:${t}s"/></g>`).join('');
+// Hojas y pétalos: [figura, color]. Atrás caen muchos; delante, pocos y suaves para no estorbar.
+const LEAF=[['petal','#ffc9cf'],['maple','#e8604c'],['petal','#f79bad'],['maple','#f0a04b'],['petal','#ffe3e2'],['maple','#c92f58']];
+const wind=(n,a,b)=>Array.from({length:n},(_,i)=>{
+ const [f,c]=LEAF[i%6], t=a+Math.random()*b, z=(f==='maple'?22:16)+Math.random()*12;
+ return`<i style="left:${((i+Math.random())/n*114).toFixed(1)}%;animation-duration:${t.toFixed(1)}s;animation-delay:-${(Math.random()*t).toFixed(1)}s"><svg width="${z.toFixed()}" height="${z.toFixed()}" viewBox="${f==='maple'?'-20 -20 40 40':'0 -11 22 22'}" fill="${c}" color="${c}" style="animation-duration:${(2.4+Math.random()*2.4).toFixed(1)}s"><use href="#${f}"/></svg></i>`}).join('');
+$('back').innerHTML=wind(innerWidth<700?12:22,11,9);$('front').innerHTML=wind(4,15,8);
+const calm=v=>{document.documentElement.classList.toggle('still',v);$('calm').textContent=v?'Activar animación':'Detener animación'};
+$('calm').onclick=()=>{S.still=!S.still;calm(S.still);save()};
 
-const start=data=>{let o=data;if(!o?.d){try{o=JSON.parse(localStorage.getItem(KEY))}catch{o=null}}S=load(o);draw()};
+const start=data=>{let o=data;if(!o?.d){try{o=JSON.parse(localStorage.getItem(KEY))}catch{o=null}}S=load(o);calm(S.still);draw()};
 start();
 window.claude?.hot?.ready?.(d=>{if(d?.d)start(d)});
 }
